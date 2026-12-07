@@ -722,6 +722,7 @@ function openSuccessStep(result) {
   }
 
   videoEl.classList.remove("hidden");
+  videoEl.loop = true;
   if (els.successMealFallback) {
     els.successMealFallback.classList.add("hidden");
   }
