@@ -8,7 +8,7 @@ const runtimeEnv = (typeof window !== "undefined" && window.__ENV__) || {};
 export const APP_CONFIG = {
   APPS_SCRIPT_URL:
     runtimeEnv.VITE_APPS_SCRIPT_URL ||
-    "https://script.google.com/macros/s/AKfycbxApR6cMnKS9kfroqT9Xj_BFOzT7Eq0EWkswy5yDfl0NwELDfz7Bqmadju6_gNs02BS/exec",
+    "https://script.google.com/macros/s/AKfycbzWqIu-kb_V6vMNs2ExcD6bOwDSGse29Ky2bHJK1FirqcrI9G3hlCeAl2gL5Sr-cAme/exec",
   CANTEEN_QR_CODE: runtimeEnv.VITE_CANTEEN_QR_CODE || "HOSP_CANTEEN_2026",
   SESSION_STORAGE_KEY: "hamsaraga_employee_session_v2",
   CATEGORIES: [
