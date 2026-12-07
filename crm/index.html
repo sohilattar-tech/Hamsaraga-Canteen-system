@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#384798" />
+  <title>Hamsaraga Hospital — Canteen HR &amp; Admin CRM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="js/env.js"></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/staff.js" defer></script>
+  <script src="js/settings.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container no-print" aria-live="polite"></div>
+
+  <!-- 1. ROLE-BASED LOGIN SCREEN -->
+  <main id="login-screen" class="login-screen">
+    <section class="login-card">
+      <div class="login-brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </div>
+        <div>
+          <h1>Hamsaraga Hospital</h1>
+          <p>Canteen HR &amp; Admin CRM</p>
+        </div>
+      </div>
+
+      <div class="role-pills" aria-label="Supported Roles">
+        <span class="role-pill">Unified Admin Access</span>
+        <span class="role-pill role-pill-gold">SUPER_ADMIN</span>
+      </div>
+
+      <form id="login-form" class="form-stack" novalidate>
+        <div class="form-field">
+          <label for="login-username">Admin Username</label>
+          <input
+            id="login-username"
+            name="username"
+            type="text"
+            placeholder="e.g., Sohil, Anusha, or Kiran"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="login-password">Password / PIN</label>
+          <div class="password-wrap">
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              placeholder="Enter password or PIN"
+              autocomplete="current-password"
+              required
+            />
+            <button id="toggle-password-btn" class="btn-inline-toggle" type="button">Show</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="login-role">Access Level</label>
+          <select id="login-role" name="role">
+            <option value="">Full Admin (Auto-detect from CRM_Users)</option>
+            <option value="SUPER_ADMIN">SUPER_ADMIN</option>
+            <option value="ADMIN">ADMIN</option>
+            <option value="HR">HR</option>
+          </select>
+        </div>
+
+        <div id="login-error" class="alert-box hidden" role="alert"></div>
+
+        <button id="login-submit-btn" class="btn btn-primary btn-block" type="submit">
+          <span class="btn-label">Sign In to CRM</span>
+          <span class="btn-spinner hidden" aria-hidden="true"></span>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- CRM APPLICATION SHELL -->
+  <div id="crm-shell" class="crm-shell hidden">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden no-print"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar no-print" aria-label="Main Navigation">
+      <div class="sidebar-header">
+        <div class="brand-emblem brand-emblem-sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </div>
+        <div class="sidebar-brand-text">
+          <strong>Hamsaraga Hospital</strong>
+          <span>Canteen Token CRM</span>
+        </div>
+        <button id="close-sidebar-btn" class="btn-icon mobile-only" type="button" aria-label="Close navigation">
+          &times;
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" type="button" data-tab="analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          <span>Analytics &amp; Reports</span>
+        </button>
+
+        <button class="nav-item" type="button" data-tab="staff">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Staff Directory</span>
+        </button>
+
+        <button id="nav-settings-btn" class="nav-item" type="button" data-tab="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Settings &amp; Audit Log</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="session-summary">
+          <span id="sidebar-user-name" class="session-name">Admin</span>
+          <span id="sidebar-user-role" class="badge-gold">SUPER_ADMIN</span>
+        </div>
+        <button id="logout-btn" class="btn btn-outline-light btn-sm btn-block" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button id="open-sidebar-btn" class="btn-icon mobile-only" type="button" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h2 id="page-title">Live Analytics &amp; Reports</h2>
+            <p id="page-subtitle" class="muted-text">Token-only canteen consumption insights</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="sync-status" class="sync-pill">Ready</span>
+          <button id="global-refresh-btn" class="btn btn-outline btn-sm" type="button">Refresh Data</button>
+        </div>
+      </header>
+
+      <!-- Print Header (visible only when printing management report) -->
+      <div class="print-header print-only">
+        <h1>Hamsaraga Hospital — Canteen Token Consumption Report</h1>
+        <p id="print-meta-line">Generated on --</p>
+      </div>
+
+      <!-- TAB 1: LIVE ANALYTICS & REPORTS DASHBOARD -->
+      <section id="tab-analytics" class="tab-panel">
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-navy">
+            <span class="kpi-label">Today's Tokens Redeemed</span>
+            <strong id="kpi-today-tokens" class="kpi-value">--</strong>
+            <span class="kpi-sub">Across all active counters</span>
+          </article>
+
+          <article class="kpi-card kpi-gold">
+            <span class="kpi-label">Meal Split (Today)</span>
+            <div class="meal-split-grid">
+              <div><span>Breakfast</span><strong id="kpi-split-breakfast">0</strong></div>
+              <div><span>Lunch</span><strong id="kpi-split-lunch">0</strong></div>
+              <div><span>Snacks / Tea</span><strong id="kpi-split-snacks">0</strong></div>
+              <div><span>Dinner</span><strong id="kpi-split-dinner">0</strong></div>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">Active Staff Count</span>
+            <strong id="kpi-active-staff" class="kpi-value">--</strong>
+            <span id="kpi-total-staff-sub" class="kpi-sub">Total directory: --</span>
+          </article>
+
+          <article class="kpi-card kpi-gold">
+            <span class="kpi-label">Monthly Tokens Used</span>
+            <strong id="kpi-monthly-tokens" class="kpi-value">--</strong>
+            <span class="kpi-sub">Current calendar month</span>
+          </article>
+        </div>
+
+        <!-- Interactive Charts -->
+        <div class="charts-grid no-print">
+          <article class="card">
+            <div class="card-header">
+              <h3>Meal-Wise Distribution</h3>
+              <span class="muted-text">Filtered token volume</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="chart-meal-distribution"></canvas>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>Department-Wise Consumption</h3>
+              <span class="muted-text">Tokens redeemed per department</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="chart-dept-consumption"></canvas>
+            </div>
+          </article>
+        </div>
+
+        <!-- Filterable Transaction History & Export -->
+        <article class="card">
+          <div class="card-header card-header-wrap">
+            <div>
+              <h3>Transaction History</h3>
+              <span id="tx-count-label" class="muted-text">Showing 0 records</span>
+            </div>
+            <div class="btn-group no-print">
+              <button id="export-csv-btn" class="btn btn-gold btn-sm" type="button">Export to CSV</button>
+              <button id="print-report-btn" class="btn btn-primary btn-sm" type="button">Print Report</button>
+            </div>
+          </div>
+
+          <div class="filter-bar no-print">
+            <div class="filter-item">
+              <label for="tx-start-date">From Date</label>
+              <input id="tx-start-date" type="date" />
+            </div>
+            <div class="filter-item">
+              <label for="tx-end-date">To Date</label>
+              <input id="tx-end-date" type="date" />
+            </div>
+            <div class="filter-item">
+              <label for="tx-dept-filter">Department</label>
+              <select id="tx-dept-filter">
+                <option value="">All Departments</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label for="tx-category-filter">Meal Category</label>
+              <select id="tx-category-filter">
+                <option value="">All Meals</option>
+                <option value="Breakfast">Breakfast</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Dinner">Dinner</option>
+                <option value="Coffee / Tea">Coffee / Tea</option>
+              </select>
+            </div>
+            <div class="filter-item filter-grow">
+              <label for="tx-search">Search</label>
+              <input id="tx-search" type="search" placeholder="Receipt ID, Emp ID, or Name..." />
+            </div>
+            <div class="filter-actions">
+              <button id="tx-reset-filters-btn" class="btn btn-outline btn-sm" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Receipt ID</th>
+                  <th>Date &amp; Time</th>
+                  <th>Emp ID</th>
+                  <th>Employee Name</th>
+                  <th>Department</th>
+                  <th>Meal Category</th>
+                  <th>Tokens Left</th>
+                  <th>Verification</th>
+                </tr>
+              </thead>
+              <tbody id="tx-table-body">
+                <tr>
+                  <td colspan="8" class="empty-cell">Loading transactions...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 2: STAFF DIRECTORY & ONBOARDING MANAGER -->
+      <section id="tab-staff" class="tab-panel hidden">
+        <article class="card">
+          <div class="card-header card-header-wrap">
+            <div>
+              <h3>Staff Directory &amp; Quotas</h3>
+              <span id="staff-count-label" class="muted-text">0 employees loaded</span>
+            </div>
+            <div class="btn-group">
+              <button id="open-bulk-csv-btn" class="btn btn-gold btn-sm" type="button">Bulk CSV Onboarding</button>
+              <button id="open-add-emp-btn" class="btn btn-primary btn-sm" type="button">+ Add Employee</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-item filter-grow">
+              <label for="staff-search">Search Employee</label>
+              <input id="staff-search" type="search" placeholder="Search by Emp_ID or Name..." />
+            </div>
+            <div class="filter-item">
+              <label for="staff-dept-filter">Department</label>
+              <select id="staff-dept-filter">
+                <option value="">All Departments</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label for="staff-status-filter">Status</label>
+              <select id="staff-status-filter">
+                <option value="">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Emp_ID</th>
+                  <th>Name</th>
+                  <th>Department</th>
+                  <th>Allowed Meals &amp; Quotas</th>
+                  <th>Monthly Quota</th>
+                  <th>Remaining Balance</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="staff-table-body">
+                <tr>
+                  <td colspan="8" class="empty-cell">Loading staff directory...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 3: SYSTEM SETTINGS & AUDIT LOG (ALL ACTIVE ADMINS) -->
+      <section id="tab-settings" class="tab-panel hidden">
+        <div class="settings-grid">
+          <!-- Meal Time Windows & Strict Toggle -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3>Meal Time Windows &amp; Counter Config</h3>
+                <span class="muted-text">All active CRM admins have full edit access</span>
+              </div>
+              <span class="badge-gold">FULL ADMIN</span>
+            </div>
+
+            <form id="config-form" class="card-body form-stack">
+              <label class="toggle-row">
+                <div>
+                  <strong>Strict Meal-Window Enforcement</strong>
+                  <p class="muted-text">Block token redemptions outside the configured IST meal hours below.</p>
+                </div>
+                <input id="cfg-strict-toggle" type="checkbox" class="toggle-input" />
+              </label>
+
+              <div class="form-field">
+                <label for="cfg-canteen-qr">Canteen Counter QR Code (<code>Canteen_QR_Code</code>)</label>
+                <input id="cfg-canteen-qr" type="text" placeholder="e.g., HOSP_CANTEEN_2026" required />
+              </div>
+
+              <div class="window-grid">
+                <div class="window-card">
+                  <h4>Breakfast</h4>
+                  <div class="window-inputs">
+                    <div class="form-field">
+                      <label for="cfg-breakfast-start">Start</label>
+                      <input id="cfg-breakfast-start" type="time" required />
+                    </div>
+                    <div class="form-field">
+                      <label for="cfg-breakfast-end">End</label>
+                      <input id="cfg-breakfast-end" type="time" required />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="window-card">
+                  <h4>Lunch</h4>
+                  <div class="window-inputs">
+                    <div class="form-field">
+                      <label for="cfg-lunch-start">Start</label>
+                      <input id="cfg-lunch-start" type="time" required />
+                    </div>
+                    <div class="form-field">
+                      <label for="cfg-lunch-end">End</label>
+                      <input id="cfg-lunch-end" type="time" required />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="window-card">
+                  <h4>Coffee / Tea (Snacks)</h4>
+                  <div class="window-inputs">
+                    <div class="form-field">
+                      <label for="cfg-snacks-start">Start</label>
+                      <input id="cfg-snacks-start" type="time" required />
+                    </div>
+                    <div class="form-field">
+                      <label for="cfg-snacks-end">End</label>
+                      <input id="cfg-snacks-end" type="time" required />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="window-card">
+                  <h4>Dinner</h4>
+                  <div class="window-inputs">
+                    <div class="form-field">
+                      <label for="cfg-dinner-start">Start</label>
+                      <input id="cfg-dinner-start" type="time" required />
+                    </div>
+                    <div class="form-field">
+                      <label for="cfg-dinner-end">End</label>
+                      <input id="cfg-dinner-end" type="time" required />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <button id="save-config-btn" class="btn btn-primary" type="submit">Save Configuration</button>
+              </div>
+            </form>
+          </article>
+
+          <!-- Read-Only Audit_Log Viewer -->
+          <article class="card">
+            <div class="card-header card-header-wrap">
+              <div>
+                <h3>Audit_Log Viewer (Read-Only)</h3>
+                <span id="audit-count-label" class="muted-text">0 entries</span>
+              </div>
+              <div class="btn-group">
+                <input id="audit-search" class="input-compact" type="search" placeholder="Filter by admin or action..." />
+                <button id="refresh-audit-btn" class="btn btn-outline btn-sm" type="button">Refresh Log</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Admin / Actor</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                    <th>Target</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-table-body">
+                  <tr>
+                    <td colspan="6" class="empty-cell">Loading Audit_Log...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT EMPLOYEE -->
+  <div id="employee-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="emp-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="emp-modal-title">Add Employee</h3>
+        <button id="close-emp-modal-btn" class="btn-icon" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="employee-form" class="modal-body form-stack">
+        <input id="emp-mode" type="hidden" value="add" />
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="emp-id-field">Emp_ID</label>
+            <input id="emp-id-field" type="text" placeholder="e.g., EMP101" required />
+          </div>
+          <div class="form-field">
+            <label for="emp-name-field">Full Name</label>
+            <input id="emp-name-field" type="text" placeholder="e.g., Dr. Ananya Rao" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="emp-dept-field">Department</label>
+            <input id="emp-dept-field" type="text" placeholder="e.g., Nursing, ICU, Admin" required />
+          </div>
+          <div class="form-field">
+            <label for="emp-status-field">Status</label>
+            <select id="emp-status-field">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="emp-pin-field">4-Digit PIN <span id="emp-pin-note" class="muted-text">(Required for new staff)</span></label>
+            <input id="emp-pin-field" type="text" inputmode="numeric" maxlength="4" placeholder="e.g., 1234" />
+          </div>
+          <div class="form-field">
+            <label for="emp-total-quota-field">Monthly Quota (Total Tokens)</label>
+            <input id="emp-total-quota-field" type="number" min="0" value="30" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Allowed Meals &amp; Per-Meal Quotas</label>
+          <div class="meal-perm-grid">
+            <div class="meal-perm-item">
+              <label class="checkbox-label">
+                <input type="checkbox" id="perm-breakfast" checked />
+                <span>Breakfast</span>
+              </label>
+              <input id="quota-breakfast" type="number" min="0" value="15" aria-label="Breakfast Quota" />
+            </div>
+            <div class="meal-perm-item">
+              <label class="checkbox-label">
+                <input type="checkbox" id="perm-lunch" checked />
+                <span>Lunch</span>
+              </label>
+              <input id="quota-lunch" type="number" min="0" value="15" aria-label="Lunch Quota" />
+            </div>
+            <div class="meal-perm-item">
+              <label class="checkbox-label">
+                <input type="checkbox" id="perm-dinner" checked />
+                <span>Dinner</span>
+              </label>
+              <input id="quota-dinner" type="number" min="0" value="15" aria-label="Dinner Quota" />
+            </div>
+            <div class="meal-perm-item">
+              <label class="checkbox-label">
+                <input type="checkbox" id="perm-coffee" checked />
+                <span>Coffee / Tea</span>
+              </label>
+              <input id="quota-coffee" type="number" min="0" value="30" aria-label="Coffee or Tea Quota" />
+            </div>
+          </div>
+        </div>
+
+        <div id="emp-modal-error" class="alert-box hidden" role="alert"></div>
+
+        <div class="modal-footer">
+          <button id="cancel-emp-modal-btn" class="btn btn-outline" type="button">Cancel</button>
+          <button id="save-emp-btn" class="btn btn-primary" type="submit">Save Employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: RESET PIN -->
+  <div id="reset-pin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-pin-title">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h3 id="reset-pin-title">Reset Employee PIN</h3>
+        <button id="close-reset-pin-btn" class="btn-icon" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="reset-pin-form" class="modal-body form-stack">
+        <p id="reset-pin-desc" class="muted-text">Set a new 4-digit PIN for employee.</p>
+        <input id="reset-pin-emp-id" type="hidden" />
+        <div class="form-field">
+          <label for="reset-pin-value">New 4-Digit PIN</label>
+          <div class="password-wrap">
+            <input id="reset-pin-value" type="text" inputmode="numeric" maxlength="4" pattern="\d{4}" required />
+            <button id="generate-pin-btn" class="btn-inline-toggle" type="button">Random</button>
+          </div>
+        </div>
+        <div id="reset-pin-error" class="alert-box hidden" role="alert"></div>
+        <div class="modal-footer">
+          <button id="cancel-reset-pin-btn" class="btn btn-outline" type="button">Cancel</button>
+          <button id="confirm-reset-pin-btn" class="btn btn-primary" type="submit">Confirm Reset PIN</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: BULK CSV ONBOARDING / OFFBOARDING -->
+  <div id="bulk-csv-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bulk-csv-title">
+    <div class="modal-dialog modal-dialog-lg">
+      <div class="modal-header">
+        <h3 id="bulk-csv-title">Bulk CSV Onboarding / Offboarding</h3>
+        <button id="close-bulk-csv-btn" class="btn-icon" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body form-stack">
+        <div class="csv-toolbar">
+          <div class="form-field filter-grow">
+            <label for="bulk-csv-file">Upload Staff CSV File</label>
+            <input id="bulk-csv-file" type="file" accept=".csv,text/csv" />
+          </div>
+          <button id="download-sample-csv-btn" class="btn btn-outline btn-sm" type="button">Download Sample CSV</button>
+        </div>
+
+        <p class="muted-text">
+          Expected columns: <code>emp_id, name, department, status, pin, monthly_quota, breakfast_quota, lunch_quota, dinner_quota, coffee_quota</code> (or <code>allowed_meals</code>). Set <code>status</code> to <code>Inactive</code> to offboard.
+        </p>
+
+        <div id="bulk-csv-summary" class="alert-box hidden"></div>
+
+        <div class="table-wrap table-preview">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Emp_ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Monthly Quota</th>
+                <th>Per-Meal Quotas (B/L/D/C)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="bulk-csv-preview-body">
+              <tr>
+                <td colspan="7" class="empty-cell">Choose a CSV file to preview records before uploading.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="bulk-csv-error" class="alert-box hidden" role="alert"></div>
+
+        <div class="modal-footer">
+          <button id="cancel-bulk-csv-btn" class="btn btn-outline" type="button">Cancel</button>
+          <button id="submit-bulk-csv-btn" class="btn btn-primary" type="button" disabled>Upload to Canteen Sheet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
