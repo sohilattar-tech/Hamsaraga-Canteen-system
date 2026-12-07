@@ -1345,48 +1345,31 @@ body {
 
 .success-graphic-wrap {
   position: relative;
-  width: 252px;
-  height: 252px;
+  width: 216px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
   display: grid;
   place-items: center;
   margin-top: 10px;
 }
 
-.success-loop-ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  animation: loopRingRotate 4.2s linear infinite;
-}
-
-@keyframes loopRingRotate {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 .success-cream-badge {
   position: relative;
-  z-index: 2;
-  width: 196px;
-  height: 196px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   background: var(--cream-badge);
   display: grid;
   place-items: center;
-  padding: 8px;
+  padding: 0;
   overflow: hidden;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
-  animation: badgePulse 2.6s ease-in-out infinite;
 }
 
 .success-meal-video {
   width: 100%;
   height: 100%;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   object-fit: cover;
   display: block;
@@ -1399,15 +1382,6 @@ body {
   display: grid;
   place-items: center;
   padding: 10px;
-}
-
-@keyframes badgePulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.028);
-  }
 }
 
 .success-cream-badge .meal-svg {

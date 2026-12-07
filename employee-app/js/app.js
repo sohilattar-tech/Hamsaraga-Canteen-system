@@ -640,6 +640,24 @@ async function submitRedemption() {
 
 /* ---------------- Step 4: GPay-Style Live Success Screen ---------------- */
 
+let successChimeAudio = null;
+
+function playSuccessChime() {
+  try {
+    if (!successChimeAudio) {
+      successChimeAudio = new Audio("assets/success-chime.mp3");
+      successChimeAudio.preload = "auto";
+    }
+    successChimeAudio.currentTime = 0;
+    const playPromise = successChimeAudio.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {});
+    }
+  } catch (e) {
+    // Ignore audio playback errors so UI and navigation are never blocked
+  }
+}
+
 function showSuccessVideoFallback() {
   if (els.successMealVideo) {
     els.successMealVideo.classList.add("hidden");
@@ -660,6 +678,14 @@ function stopSuccessMedia() {
       els.successMealVideo.currentTime = 0;
     } catch {
       // Ignore media reset errors if metadata is not yet loaded
+    }
+  }
+  if (successChimeAudio) {
+    try {
+      successChimeAudio.pause();
+      successChimeAudio.currentTime = 0;
+    } catch (e) {
+      // Ignore audio reset errors
     }
   }
 }
@@ -687,6 +713,7 @@ function openSuccessStep(result) {
   state.successClockTimerId = setInterval(updateSuccessLiveClock, 1000);
 
   showScreen("success");
+  playSuccessChime();
 
   const videoEl = els.successMealVideo;
   if (!videoEl || videoEl.error || videoEl.dataset.failed === "true") {
