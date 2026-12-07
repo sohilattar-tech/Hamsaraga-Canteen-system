@@ -22,6 +22,8 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232E7D32'/%3E%3Crect x='26' y='14' width='12' height='36' rx='3' fill='%23FFFFFF'/%3E%3Crect x='14' y='26' width='36' height='12' rx='3' fill='%23FFFFFF'/%3E%3C/svg%3E"
   />
 
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="stylesheet" href="css/styles.css" />
   <script src="js/env.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
@@ -463,5 +465,12 @@
   </div>
 
   <script type="module" src="js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
