@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "system": "Hamsaraga Canteen CRM — Apple.com Design Theory Tokens",
+    "version": "1.0.0",
+    "primaryFocalScreen": "Analytics & Reports",
+    "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif"
+  },
+  "modes": {
+    "light": {
+      "surface": {
+        "canvas": "#F5F5F7",
+        "base": "#FFFFFF",
+        "subtle": "#FAFAFC",
+        "hover": "#F2F2F5",
+        "topbarTranslucent": "rgba(255, 255, 255, 0.82)",
+        "scrim": "rgba(0, 0, 0, 0.32)"
+      },
+      "border": {
+        "hairline": "#E5E5EA",
+        "control": "#D1D1D6"
+      },
+      "text": {
+        "primary": "#1D1D1F",
+        "secondary": "#6E6E73",
+        "tertiary": "#8E8E93",
+        "onPrimaryAccent": "#FFFFFF",
+        "onGoldUtility": "#1D1D1F"
+      },
+      "accent": {
+        "primaryIndigo": "#384798",
+        "primaryIndigoHover": "#2E3B80",
+        "primaryIndigoSoft": "#F2F3F9",
+        "primaryFocusRing": "rgba(56, 71, 152, 0.24)",
+        "utilityGold": "#d5a54c",
+        "utilityGoldText": "#8C6820",
+        "utilityGoldSoft": "#FDF8EE"
+      },
+      "status": {
+        "successText": "#1E8E3E",
+        "successBg": "#E8F5E9",
+        "warningText": "#B45309",
+        "warningBg": "#FEF3C7",
+        "errorText": "#D92D20",
+        "errorBg": "#FEE4E2"
+      },
+      "chart": {
+        "seriesPrimary": "#384798",
+        "seriesStep2": "#6E7CC2",
+        "seriesStep3": "#A8B1DE",
+        "seriesMuted": "#D6DAE8",
+        "gridline": "#E5E5EA"
+      },
+      "elevation": {
+        "flat": "none",
+        "floating": "0 12px 32px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.04)"
+      }
+    },
+    "dark": {
+      "surface": {
+        "canvas": "#0B0C0E",
+        "base": "#16181D",
+        "subtle": "#1E2028",
+        "hover": "#262933",
+        "topbarTranslucent": "rgba(22, 24, 29, 0.82)",
+        "scrim": "rgba(0, 0, 0, 0.56)"
+      },
+      "border": {
+        "hairline": "#2C2F36",
+        "control": "#3A3E47"
+      },
+      "text": {
+        "primary": "#F5F5F7",
+        "secondary": "#A1A1A6",
+        "tertiary": "#6E6E73",
+        "onPrimaryAccent": "#FFFFFF",
+        "onGoldUtility": "#1D1D1F"
+      },
+      "accent": {
+        "primaryIndigo": "#5B6EE1",
+        "primaryIndigoHover": "#6E7FE8",
+        "primaryIndigoSoft": "rgba(91, 110, 225, 0.14)",
+        "primaryFocusRing": "rgba(91, 110, 225, 0.32)",
+        "utilityGold": "#E0B45C",
+        "utilityGoldText": "#E0B45C",
+        "utilityGoldSoft": "rgba(224, 180, 92, 0.14)"
+      },
+      "status": {
+        "successText": "#34C759",
+        "successBg": "#142A1B",
+        "warningText": "#FF9F0A",
+        "warningBg": "#2D2212",
+        "errorText": "#FF453A",
+        "errorBg": "#2E1618"
+      },
+      "chart": {
+        "seriesPrimary": "#5B6EE1",
+        "seriesStep2": "#4856AE",
+        "seriesStep3": "#353F7A",
+        "seriesMuted": "#2C303A",
+        "gridline": "#2C2F36"
+      },
+      "elevation": {
+        "flat": "none",
+        "floating": "0 16px 40px rgba(0, 0, 0, 0.45)"
+      }
+    }
+  },
+  "typography": {
+    "scale": {
+      "displayKpi": { "sizePx": 32, "lineHeightPx": 45, "lineHeight": 1.41, "weight": 700, "letterSpacing": "-0.025em" },
+      "pageTitle": { "sizePx": 24, "lineHeightPx": 34, "lineHeight": 1.42, "weight": 600, "letterSpacing": "-0.02em" },
+      "sectionHeader": { "sizePx": 18, "lineHeightPx": 26, "lineHeight": 1.44, "weight": 600, "letterSpacing": "-0.01em" },
+      "bodyTable": { "sizePx": 14, "lineHeightPx": 20, "lineHeight": 1.43, "weight": 400, "letterSpacing": "0em" },
+      "captionLabel": { "sizePx": 12, "lineHeightPx": 18, "lineHeight": 1.5, "weight": 500, "letterSpacing": "0.01em" }
+    }
+  },
+  "spacing": {
+    "baseUnitPx": 8,
+    "microStepPx": 4,
+    "scalePx": [4, 8, 12, 16, 20, 24, 32, 48],
+    "maxContentWidthPx": 1280
+  },
+  "radius": {
+    "flatControlAndCardPx": 8,
+    "elevatedModalAndPopoverPx": 14
+  },
+  "icons": {
+    "family": "Lucide",
+    "strokeWidthPx": 1.75,
+    "navSizePx": 20,
+    "inlineSizePx": 16
+  },
+  "motion": {
+    "durationMs": 180,
+    "rangeMs": [150, 250],
+    "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+  }
+}
